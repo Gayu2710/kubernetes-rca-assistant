@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: service-b-monitor
+  namespace: monitoring   # <-- moved from default
+  labels:
+    release: prometheus
+spec:
+  selector:
+    matchLabels:
+      app: service-b
+  namespaceSelector:
+    matchNames:
+      - default            # <-- scrape Services in default namespace
+  endpoints:
+    - interval: 15s
+      path: /metrics
+      port: http
+

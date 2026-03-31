@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: traffic-generator
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: traffic-generator
+  template:
+    metadata:
+      labels:
+        app: traffic-generator
+    spec:
+      containers:
+      - name: curl-fail
+        image: curlimages/curl:latest
+        command: ["sh", "-c"]
+        args:
+          - |
+            while true; do
+              curl -s -o /dev/null -w "%{http_code}\n" http://service-b:5000/fail
+              sleep 1
+            done
+      - name: curl-slow
+        image: curlimages/curl:latest
+        command: ["sh", "-c"]
+        args:
+          - |
+            while true; do
+              curl -s -o /dev/null -w "%{time_total}\n" http://service-b:5000/slow
+              sleep 1
+            done
+

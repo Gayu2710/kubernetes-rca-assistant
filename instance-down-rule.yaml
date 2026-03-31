@@ -1,0 +1,20 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: instance-down-rules
+  namespace: monitoring
+spec:
+  groups:
+  - name: instance.rules
+    rules:
+    - alert: InstanceDown
+      expr: up == 0
+      for: 5m
+      labels:
+        severity: critical
+        service: example-service
+      annotations:
+        summary: "Instance {{ $labels.instance }} is down"
+        description: "{{ $labels.instance }} of job {{ $labels.job }} has been unreachable for more than 5 minutes."
+        runbook: "https://grafana.example.com/d/abc123/example-service-dashboard"
+

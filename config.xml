@@ -1,0 +1,11 @@
+<clickhouse>
+    <logger>
+        <level>information</level>
+        <console>true</console>
+    </logger>
+    <http_port>8123</http_port>
+    <tcp_port>9000</tcp_port>
+    <path>/var/lib/clickhouse/</path>
+    <users_config>/etc/clickhouse-server/users.xml</users_config>
+</clickhouse>
+

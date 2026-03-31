@@ -1,0 +1,22 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"monitoring.coreos.com/v1","kind":"ServiceMonitor","metadata":{"annotations":{},"labels":{"release":"prometheus"},"name":"service-a-monitor","namespace":"default"},"spec":{"endpoints":[{"interval":"15s","path":"/metrics","port":"http"}],"selector":{"matchLabels":{"app":"service-a"}}}}
+  creationTimestamp: "2026-02-25T15:45:35Z"
+  generation: 1
+  labels:
+    release: prometheus
+  name: service-a-monitor
+  namespace: default
+  resourceVersion: "63148"
+  uid: aae904af-9c64-46b7-af9e-2f21c5edfc02
+spec:
+  endpoints:
+  - interval: 15s
+    path: /metrics
+    port: http
+  selector:
+    matchLabels:
+      app: service-a

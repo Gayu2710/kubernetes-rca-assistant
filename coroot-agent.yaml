@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: coroot-cluster-agent
+  namespace: coroot
+  labels:
+    app.kubernetes.io/instance: coroot
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: coroot-cluster-agent
+    app.kubernetes.io/version: 1.4.0
+    helm.sh/chart: coroot-0.22.0
+  annotations:
+    meta.helm.sh/release-name: coroot
+    meta.helm.sh/release-namespace: coroot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: coroot
+      app.kubernetes.io/name: coroot-cluster-agent
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: coroot
+        app.kubernetes.io/name: coroot-cluster-agent
+    spec:
+      serviceAccountName: coroot-cluster-agent
+      containers:
+      - name: cluster-agent
+        image: ghcr.io/coroot/coroot-cluster-agent:1.4.0
+        imagePullPolicy: IfNotPresent
+        args:
+          - --namespaces=coroot,kube-system,local-path-storage,default
+        env:
+        - name: LISTEN
+          value: ":8080"
+        - name: COROOT_URL
+          value: http://coroot:8080
+        - name: API_KEY
+        - name: CONFIG_UPDATE_INTERVAL
+          value: 60s
+        - name: CONFIG_UPDATE_TIMEOUT
+          value: 10s
+        - name: METRICS_SCRAPE_INTERVAL
+          value: 15s
+        - name: METRICS_SCRAPE_TIMEOUT
+          value: 10s
+        - name: METRICS_WAL_DIR
+        - name: PROFILES_SCRAPE_INTERVAL
+          value: 1m
+        - name: PROFILES_SCRAPE_TIMEOUT
+          value: 10s
+        resources:
+          requests:
+            cpu: 100m
+            memory: 1Gi
+        volumeMounts:
+        - mountPath: /tmp
+          name: tmp
+      volumes:
+      - name: tmp
+        emptyDir: {}
+

@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: service-a-monitor
+  namespace: monitoring   # <-- changed from default
+  labels:
+    release: prometheus
+spec:
+  selector:
+    matchLabels:
+      app: service-a
+  namespaceSelector:
+    matchNames:
+      - default            # <-- tells Prometheus to look in default namespace for the Service
+  endpoints:
+    - interval: 15s
+      path: /metrics
+      port: http
+

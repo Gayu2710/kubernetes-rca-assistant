@@ -1,0 +1,9 @@
+clickhouse:
+  enabled: false   # disable bundled Bitnami ClickHouse
+
+externalClickhouse:
+  host: clickhouse.coroot.svc.cluster.local
+  port: 9000
+  user: default
+  password: ""
+

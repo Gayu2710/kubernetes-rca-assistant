@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: service-b
+  namespace: coroot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: service-b
+  template:
+    metadata:
+      labels:
+        app: service-b
+    spec:
+      containers:
+      - name: service-b
+        image: python:3.9-slim
+        command: ["python","-m","http.server","8080"]
+        ports:
+        - containerPort: 8080
+        env:
+        - name: FAILURE_MODE
+          value: "5xx"   # options: 5xx, latency, timeout
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-b
+  namespace: coroot
+spec:
+  selector:
+    app: service-b
+  ports:
+  - port: 8080
+    targetPort: 8080
+

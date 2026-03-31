@@ -1,0 +1,66 @@
+apiVersion: monitoring.coreos.com/v1
+kind: Prometheus
+metadata:
+  name: monitoring-kube-prometheus-prometheus
+  namespace: monitoring
+  labels:
+    app: kube-prometheus-stack-prometheus
+    app.kubernetes.io/instance: monitoring
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: kube-prometheus-stack
+    app.kubernetes.io/version: 82.3.0
+    chart: kube-prometheus-stack-82.3.0
+    heritage: Helm
+    release: monitoring
+spec:
+  replicas: 1
+  shards: 1
+  image: quay.io/prometheus/prometheus:v3.9.1
+  imagePullPolicy: IfNotPresent
+  serviceAccountName: monitoring-kube-prometheus-prometheus
+  portName: http-web
+  externalUrl: http://monitoring-kube-prometheus-prometheus.monitoring:9090
+  routePrefix: /
+  retention: 10d
+  scrapeInterval: 30s
+  logLevel: info
+  logFormat: logfmt
+  walCompression: true
+  enableAdminAPI: false
+  enableOTLPReceiver: false
+  automountServiceAccountToken: true
+  securityContext:
+    runAsUser: 1000
+    runAsGroup: 2000
+    fsGroup: 2000
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
+  serviceMonitorSelector:
+    matchLabels:
+      release: monitoring
+  serviceMonitorNamespaceSelector: {}
+  podMonitorSelector:
+    matchLabels:
+      release: monitoring
+  podMonitorNamespaceSelector: {}
+  probeSelector:
+    matchLabels:
+      release: monitoring
+  probeNamespaceSelector: {}
+  ruleSelector:
+    matchLabels:
+      release: monitoring
+  ruleNamespaceSelector: {}
+  scrapeConfigSelector:
+    matchLabels:
+      release: monitoring
+  scrapeConfigNamespaceSelector: {}
+  alerting:
+    alertmanagers:
+      - apiVersion: v2
+        name: monitoring-kube-prometheus-alertmanager
+        namespace: monitoring
+        port: http-web
+        pathPrefix: /
+

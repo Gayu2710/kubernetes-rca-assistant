@@ -1,0 +1,8 @@
+coroot:
+  clickhouse:
+    enabled: false
+    host: clickhouse.coroot.svc.cluster.local
+    port: 9000
+    user: default
+    password: ""
+

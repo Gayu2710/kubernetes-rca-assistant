@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: slm-sidecar
+  namespace: coroot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: slm-sidecar
+  template:
+    metadata:
+      labels:
+        app: slm-sidecar
+    spec:
+      containers:
+      - name: slm
+        image: gayathrieswaramurthy/slm:v9
+        command: ["python"]
+        args: ["-u", "/app/slm.py"]
+        env:
+        - name: SLACK_WEBHOOK
+          value: "<YOUR_SLACK_WEBHOOK_URL>"
+        - name: PROMETHEUS_URL
+          value: "http://prometheus-server:80"
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+

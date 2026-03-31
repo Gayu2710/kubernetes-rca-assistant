@@ -1,0 +1,32 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  group_by: ['namespace', 'alertname']
+  group_wait: 30s
+  group_interval: 30s
+  repeat_interval: 12h
+  receiver: default
+  routes:
+  - matchers:
+    - alertname = "Watchdog"
+    receiver: "null"
+
+receivers:
+- name: "null"
+- name: default
+  slack_configs:
+  - send_resolved: true
+    api_url: PLACEHOLDER
+    channel: "#alerts"
+  email_configs:
+  - to: gayathrieswaramurthy@gmail.com
+    from: gayathrieswaramurthy@gmail.com
+    smarthost: smtp.gmail.com:587
+    auth_username: gayathrieswaramurthy@gmail.com
+    auth_password: fepulyfiylnzjlxi
+    send_resolved: true
+
+templates:
+- /etc/alertmanager/config/*.tmpl
+

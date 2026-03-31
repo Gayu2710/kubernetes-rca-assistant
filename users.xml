@@ -1,0 +1,23 @@
+<clickhouse>
+    <users>
+        <default>
+            <password></password>
+            <networks>
+                <ip>::/0</ip>
+            </networks>
+            <profile>default</profile>
+            <quota>default</quota>
+        </default>
+    </users>
+    <profiles>
+        <default>
+            <max_memory_usage>10000000000</max_memory_usage>
+        </default>
+    </profiles>
+    <quotas>
+        <default>
+            <interval length="3600" queries="0" errors="0" result_rows="0" read_rows="0" execution_time="0"/>
+        </default>
+    </quotas>
+</clickhouse>
+

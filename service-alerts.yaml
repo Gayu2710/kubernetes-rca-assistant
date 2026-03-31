@@ -1,0 +1,36 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: service-a-b-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+  - name: service-health 
+    rules:
+    - alert: ServiceADown
+      expr: up{job="service-a"} == 0
+      for: 1m
+      labels:
+        severity: critical
+      annotations:
+        summary: "Service A is down"
+        description: "Prometheus has not scraped Service A for 1 minute."
+    - alert: ServiceBDown
+      expr: up{job="service-b"} == 0
+      for: 1m
+      labels:
+        severity: critical
+      annotations:
+        summary: "Service B is down"
+        description: "Prometheus has not scraped Service B for 1 minute."
+    - alert: TestAlert
+      expr: vector(1)
+      for: 1m
+      labels:
+        severity: info
+      annotations:
+        summary: "Test alert"
+        description: "This is a test alert to verify Slack and Gmail routing."
+
